@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Renka Starlet links</title>
+<meta name="claude:search" content="Link-in-bio page for the VTuber Renka Starlet, similar to Carrd. It shows social links, stream schedule, a short about text and 3D work slots, in a crimson, yellow and teal stream-overlay style.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Rammetto+One&family=Rubik:wght@400;600;800&display=swap">
+<style>
+/* Layout: one phone-first column between two diagonal overlay bands. Single dark look on purpose. */
+:root{
+  color-scheme:dark;
+  --night:#1b1622; --crimson:#cf0030; --pink:#fa0a5e; --sun:#ffc01e; --teal:#58c2cc; --ink:#121014; --paper:#fff;
+  --display:'Lilita One','Arial Rounded MT Bold',Impact,sans-serif;
+  --body:'Rubik',system-ui,sans-serif;
+  --name:'Rammetto One','Lilita One',Impact,sans-serif;
+}
+*{box-sizing:border-box}
+body{background:var(--night);color:var(--paper);font:16px/1.5 var(--body);overflow-x:hidden;position:relative}
+.bg{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;object-fit:cover;z-index:-2;pointer-events:none}
+.veil{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(#1b162214 40%,#1b162299)}
+.band{position:relative;height:104px;overflow:hidden}
+.band i{position:absolute;left:-10%;width:120%;transform:rotate(-3.5deg)}
+.band .r{top:-60px;height:100px;background:radial-gradient(circle,#0000001f 30%,transparent 34%) 0 0/10px 10px,var(--crimson)}
+.band .y{top:38px;height:18px;background:var(--sun)}
+.band .t{top:56px;height:16px;background:var(--teal);box-shadow:0 9px 0 #0009}
+.hazard{position:absolute;right:8%;top:34px;width:150px;height:16px;transform:rotate(-3.5deg);
+  background:repeating-linear-gradient(125deg,var(--ink) 0 12px,transparent 12px 22px);animation:slide 2.4s linear infinite}
+.band.bottom{transform:rotate(180deg);margin-top:40px}
+@keyframes slide{to{background-position:-53.7px 0}}
+main{position:relative;max-width:500px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:44px}
+header{text-align:center;display:flex;flex-direction:column;align-items:center}
+.window{height:44vh;height:44svh}
+.tab{position:relative;z-index:2;margin-top:-6px;background:var(--paper);color:var(--crimson);font:400 17px var(--display);letter-spacing:.08em;padding:2px 14px;transform:rotate(-4deg);border:3px solid var(--ink)}
+h1{font:400 clamp(38px,11.8vw,64px)/1.08 var(--name);margin:4px 0 14px;transform:rotate(-2.5deg);text-transform:uppercase}
+h1 span{display:block;position:relative;isolation:isolate}
+h1 span::before,h1 span::after{content:attr(data-t);position:absolute;inset:0;z-index:-1}
+h1 span::before{-webkit-text-stroke:22px var(--paper);color:var(--paper)}
+h1 span::after{-webkit-text-stroke:12px var(--ink);color:var(--ink)}
+h1 b{font-weight:400;color:var(--pink)}
+h1 span:first-child{z-index:2}
+.bio{margin:6px 0 0;background:#121014d9;padding:8px 14px;font-weight:600;max-width:32ch;text-wrap:balance}
+h2{font:400 30px/1 var(--display);margin:0 0 16px;text-transform:uppercase;display:flex;align-items:center;gap:12px}
+h2::after{content:"";flex:1;height:12px;background:repeating-linear-gradient(125deg,var(--sun) 0 8px,transparent 8px 15px)}
+.links{display:flex;flex-direction:column;gap:16px}
+.link{display:flex;align-items:stretch;min-height:62px;background:var(--paper);color:var(--ink);text-decoration:none;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--c);transform:skewX(-6deg);transition:transform .15s,box-shadow .15s}
+a.link:hover,a.link:focus-visible{transform:skewX(-6deg) translate(-3px,-3px);box-shadow:10px 10px 0 var(--c);outline:3px solid var(--paper);outline-offset:2px}
+.link em{width:62px;flex:none;display:grid;place-items:center;background:var(--c);border-right:3px solid var(--ink)}
+.link em svg{width:28px;height:28px;fill:var(--ink);transform:skewX(6deg)}
+.link div{flex:1;min-width:0;padding:8px 14px;transform:skewX(6deg);display:flex;flex-direction:column;justify-content:center}
+.link strong{font:400 22px/1.1 var(--display)}
+.link small{font-size:13px;color:#4d4753}
+.link .soon{align-self:center;margin-right:10px;transform:skewX(6deg);font:800 10px var(--body);letter-spacing:.1em;background:var(--ink);color:var(--paper);padding:3px 7px}
+.next{background:var(--ink);border:3px solid var(--sun);padding:18px;box-shadow:8px 8px 0 var(--crimson)}
+.next p{margin:0}
+.next .big{font:400 36px/1.05 var(--display);color:var(--pink);text-transform:uppercase}
+.about{margin:0;white-space:pre-line;text-align:center;font-weight:600}
+.player{position:absolute;left:-9999px;top:0;width:400px;height:300px}
+.player.live{position:static;width:auto;height:auto;aspect-ratio:16/9;min-height:300px;margin:0 -16px;border-block:3px solid var(--pink)}
+.player iframe{display:block;width:100%;height:100%;min-height:inherit;border:0}
+main>section{background:#121014c7;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:18px 16px 22px}
+footer{background:#121014c7;padding:8px}
+@media (min-width:900px) and (orientation:landscape){main{margin-left:5vw}.window{height:4vh}}
+footer{text-align:center;font-size:13px;color:#c9c2d0}
+@media (prefers-reduced-motion:reduce){.hazard{animation:none}.link{transition:none}}
+</style>
+
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+<video class="bg" id="bg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+<div class="veil"></div>
+<div class="band" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="t"></i><span class="hazard"></span></div>
+<main>
+  <header>
+    <div class="window"></div>
+    <div class="tab">3D VTUBER</div>
+    <h1 aria-label="Renka Starlet"><span data-t="Renka" aria-hidden="true"><b>Renka</b></span><span data-t="Starlet" aria-hidden="true"><b>Starlet</b></span></h1>
+    <p class="bio" id="bio"></p>
+  </header>
+  <section><h2 id="stream-title">Next stream</h2><div class="next" id="offline"><p class="big" id="when"></p><p id="what"></p></div><div class="player" id="player"></div></section>
+  <section><h2>Find me</h2><nav class="links" id="links"></nav></section>
+  <section><h2>About</h2><p class="about" id="about"></p></section>
+  <footer>© Renka Starlet</footer>
+</main>
+<div class="band bottom" aria-hidden="true"><i class="r"></i><i class="y"></i><i class="t"></i><span class="hazard"></span></div>
+
+<script>
+/* ===== EDIT HERE ===== */
+const SITE = {
+  bio: "✦ Making dumb things, that's it ✦",
+  twitch: "itzrenka_",
+  nextStream: "Starting soon",
+  nextNote: "Date and time to be announced.",
+  about: "✧ #1 Bread Fan, man I love bread... ✧\n- 3DArtist & VRChat Content Creator -",
+  links: [ // paste each URL between the quotes
+    {name:"Twitch",      note:"Live streams",       url:"https://www.twitch.tv/itzrenka_",         icon:"play",  color:"var(--pink)"},
+    {name:"YouTube",     note:"Videos and clips",   url:"https://www.youtube.com/@Renka_Starlet",  icon:"video", color:"var(--sun)"},
+    {name:"TikTok",      note:"Short clips",        url:"https://www.tiktok.com/@itsrenka_",       icon:"note",  color:"var(--teal)"},
+    {name:"X / Twitter", note:"News and art",       url:"https://x.com/ItzRenka_",                 icon:"star",  color:"var(--pink)"},
+    {name:"Discord",     note:"Join the community", url:"",                                        icon:"chat",  color:"var(--sun)"},
+    {name:"VGen",        note:"3D commissions",     url:"https://vgen.co/Renka_starlet",           icon:"cube",  color:"var(--teal)"}
+  ]
+};
+/* ===================== */
+
+const ICONS = {
+  play:"M7 4l14 8-14 8z",
+  video:"M2 5h14v14H2zM18 10l5-4v12l-5-4z",
+  note:"M10 3h4c0 3 2 5 6 5v4c-2 0-4-1-6-2v6a6 6 0 1 1-6-6h1v4h-1a2 2 0 1 0 2 2z",
+  star:"M12 1l3 8 8 3-8 3-3 8-3-8-8-3 8-3z",
+  chat:"M2 3h20v15H11l-6 5v-5H2z",
+  cube:"M12 1l10 5-10 5L2 6zM2 9l9 4.5V23l-9-4.5zM22 9v9.5L13 23v-9.5z"
+};
+const $ = id => document.getElementById(id);
+const el = (tag, props={}) => Object.assign(document.createElement(tag), props);
+
+$("bio").textContent = SITE.bio;
+$("when").textContent = SITE.nextStream;
+$("what").textContent = SITE.nextNote;
+$("about").textContent = SITE.about;
+
+SITE.links.forEach(l => {
+  const a = el(l.url ? "a" : "div", {className:"link"});
+  if (l.url) { a.href = l.url; a.target = "_blank"; a.rel = "noopener"; }
+  a.style.setProperty("--c", l.color);
+  a.innerHTML = `<em><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${ICONS[l.icon]}"/></svg></em>`;
+  const t = el("div");
+  t.append(el("strong",{textContent:l.name}), el("small",{textContent:l.note}));
+  a.append(t);
+  if (!l.url) a.append(el("span",{className:"soon", textContent:"SOON"}));
+  $("links").append(a);
+});
+
+// Twitch: show the player only while the channel is live.
+// Works on a real web host; the claude.ai preview blocks Twitch.
+function startTwitch(){
+  const box = $("player");
+  const player = new Twitch.Player("player", {
+    channel: SITE.twitch, width: "100%", height: "100%",
+    parent: [location.hostname], muted: true, autoplay: true
+  });
+  const show = live => {
+    box.classList.toggle("live", live);
+    $("offline").hidden = live;
+    $("stream-title").textContent = live ? "Live now" : "Next stream";
+  };
+  player.addEventListener(Twitch.Player.ONLINE, () => { show(true); player.play(); });
+  player.addEventListener(Twitch.Player.OFFLINE, () => show(false));
+}
+if (location.hostname) {
+  document.head.append(el("script", {src:"https://player.twitch.tv/js/embed/v1.js", onload:startTwitch}));
+}
+
+// animated background: upright version on phones, original on wide screens
+const tall = matchMedia("(orientation: portrait)");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+function setBackground(){
+  const v = $("bg"), name = tall.matches ? "bg-vertical" : "bg-wide";
+  v.muted = true;
+  v.poster = name + ".jpg";
+  if (still.matches) { v.removeAttribute("src"); v.load(); return; }
+  v.src = name + ".mp4";
+  v.play().catch(() => {});
+}
+tall.addEventListener("change", setBackground);
+setBackground();
+</script>
+</body>
+</html>
